@@ -33,8 +33,13 @@ public class PlayerController : MonoBehaviour
 
     public void FaceAgnes(float x)
     {
+        FaceAgnes(new Vector2(x, rb.position.y));
+    }
+
+    internal void FaceAgnes(Vector2 position)
+    {
         rb.linearVelocity = Vector2.zero;
-        rb.position = new Vector2(x, rb.position.y);
+        rb.position = position;
         spriteRenderer.flipX = false;
     }
 

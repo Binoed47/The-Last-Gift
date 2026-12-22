@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 
 public class BasementChoiceManager : MonoBehaviour
 {
+    [SerializeField] private Camera sceneCamera;
+    [SerializeField] private Transform tabletop;
     [SerializeField] private GameObject choicePanel;
     [SerializeField] private Button gift1Button;
     [SerializeField] private Button gift2Button;
@@ -51,6 +53,13 @@ public class BasementChoiceManager : MonoBehaviour
         revealItemImage.gameObject.SetActive(false);
         endingCgBackdrop.SetActive(false);
 
+        Vector2 surface = sceneCamera.WorldToViewportPoint(tabletop.position);
+        foreach (var button in new[] { gift1Button, gift2Button, gift3Button })
+        {
+            var rect = (RectTransform)button.transform;
+            rect.anchorMin = rect.anchorMax = surface;
+        }
+        revealItemImage.rectTransform.anchorMin = revealItemImage.rectTransform.anchorMax = surface;
         revealItemImage.preserveAspect = true;
         endingCgImage.preserveAspect = true;
 
@@ -149,8 +158,11 @@ public class BasementChoiceManager : MonoBehaviour
     private IEnumerator PlayEndingRoutine(EndingType type)
     {
         EndingData data = StoryData.GetEndingData(type);
-        ui.TriggerFlicker(0.2f);
-        yield return new WaitForSeconds(0.22f);
+        if (type != EndingType.Joke)
+        {
+            ui.TriggerFlicker(0.2f);
+            yield return new WaitForSeconds(0.22f);
+        }
 
         revealItemImage.sprite = type switch
         {
@@ -221,19 +233,23 @@ public class BasementChoiceManager : MonoBehaviour
             case EndingType.Joke:
                 if (AudioController.Instance != null)
                     AudioController.Instance.PlayJumpscare(2, 1f);
-                ui.TriggerFlicker(0.5f);
                 endingCgImage.sprite = explosionCg;
                 endingCgImage.color = Color.white;
                 endingCgBackdrop.SetActive(true);
-                yield return new WaitForSeconds(3.0f);
+                yield return ui.FlashWhite(0.35f);
+                yield return new WaitForSeconds(2.65f);
                 break;
         }
 
-        yield return ui.FadeToBlack(0.8f);
+        if (type != EndingType.Joke)
+            yield return ui.FadeToBlack(0.8f);
+
         endingCgBackdrop.SetActive(false);
         ending = data;
         RefreshLocalizedUI();
         endingPanel.SetActive(true);
-        yield return ui.FadeFromBlack(0.6f);
+
+        if (type != EndingType.Joke)
+            yield return ui.FadeFromBlack(0.6f);
     }
 }

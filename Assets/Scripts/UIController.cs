@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class UIController : MonoBehaviour
 {
+    [SerializeField] private Button pauseButton;
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private TMP_Text pauseTitleText;
     [SerializeField] private Button resumeButton;
@@ -44,6 +45,7 @@ public class UIController : MonoBehaviour
         jumpscareOverlay.SetActive(false);
         flickerOverlay.color = Color.clear;
 
+        pauseButton.onClick.AddListener(TogglePause);
         resumeButton.onClick.AddListener(TogglePause);
         languageButton.onClick.AddListener(Loc.ToggleLanguage);
         titleButton.onClick.AddListener(ReturnToTitle);
@@ -102,6 +104,11 @@ public class UIController : MonoBehaviour
         }
     }
 
+    internal bool IsPauseButtonAt(Vector2 point)
+    {
+        return RectTransformUtility.RectangleContainsScreenPoint((RectTransform)pauseButton.transform, point);
+    }
+
     public void TogglePause()
     {
         bool paused = !pausePanel.activeSelf;
@@ -109,6 +116,7 @@ public class UIController : MonoBehaviour
         {
             SyncVolumeSliders(AudioController.Instance);
         }
+        pauseButton.gameObject.SetActive(!paused);
         pausePanel.SetActive(paused);
         AudioListener.pause = paused;
         Time.timeScale = paused ? 0f : 1f;
@@ -188,6 +196,15 @@ public class UIController : MonoBehaviour
 
         c.a = to;
         fadeOverlay.color = c;
+    }
+
+    internal IEnumerator FlashWhite(float duration)
+    {
+        Color previous = fadeOverlay.color;
+        fadeOverlay.color = Color.white;
+        yield return null;
+        yield return Fade(1f, 0f, duration);
+        fadeOverlay.color = previous;
     }
 
     public void TriggerFlicker(float duration = 0.45f)

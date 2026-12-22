@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using TMPro;
 
 public class VentMazeManager : MonoBehaviour
 {
@@ -15,6 +16,10 @@ public class VentMazeManager : MonoBehaviour
     [SerializeField] private ChaseController chaseController;
     [SerializeField] private Camera followCamera;
 
+    [SerializeField] private GameObject captionPanel;
+    [SerializeField] private TMP_Text captionText;
+
+    private Coroutine radio;
     private Collider2D playerCollider;
     private Collider2D exit;
     private bool isChase;
@@ -103,13 +108,39 @@ public class VentMazeManager : MonoBehaviour
         if (!noSignalPlayed && playerCollider.IsTouching(noSignalZone))
         {
             noSignalPlayed = true;
-            dialogue.PlayDialogue(StoryData.GetChaseNoSignalLines());
+            radio = StartCoroutine(ShowCaptions(StoryData.GetChaseNoSignalLines()));
         }
 
         if (playerCollider.IsTouching(trapdoorHatch))
         {
             StartCoroutine(FallThroughHatch());
         }
+    }
+
+    private IEnumerator ShowCaptions(DialogueLine[] lines)
+    {
+        captionPanel.SetActive(true);
+        foreach (var line in lines)
+        {
+            float duration = Mathf.Clamp(line.Text.Length / 19f, 1.9f, 4f);
+            var language = Loc.Current;
+            captionText.text = line.Text;
+            for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+            {
+                yield return null;
+                if (language == Loc.Current) continue;
+                language = Loc.Current;
+                captionText.text = line.Text;
+            }
+        }
+        captionPanel.SetActive(false);
+    }
+
+    private void StopRadio()
+    {
+        if (radio != null) StopCoroutine(radio);
+        radio = null;
+        captionPanel.SetActive(false);
     }
 
     private void OnCaughtByAgnes()
@@ -121,6 +152,7 @@ public class VentMazeManager : MonoBehaviour
     {
         transitioning = true;
         player.CanMove = false;
+        StopRadio();
         noSignalPlayed = false;
         yield return ui.PlayJumpscare(0.85f);
         yield return ui.FadeToBlack(0.3f);
@@ -150,8 +182,8 @@ public class VentMazeManager : MonoBehaviour
         transitioning = true;
         player.CanMove = false;
         chaseController.StopChase();
-        dialogue.PlayDialogue(StoryData.GetHatchLines());
-        yield return new WaitWhile(() => dialogue.IsActive);
+        StopRadio();
+        yield return ShowCaptions(StoryData.GetHatchLines());
         if (AudioController.Instance != null)
             AudioController.Instance.PlaySfx(AudioController.Instance.sfxHatchFall, 1f);
         ui.TriggerFlicker(0.4f);

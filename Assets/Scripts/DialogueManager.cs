@@ -87,7 +87,8 @@ public class DialogueManager : MonoBehaviour
         var mouse = Mouse.current;
         bool pressed = kb != null && (kb.spaceKey.wasPressedThisFrame ||
             kb.enterKey.wasPressedThisFrame || kb.eKey.wasPressedThisFrame);
-        bool clicked = mouse != null && mouse.leftButton.wasPressedThisFrame;
+        bool clicked = mouse != null && mouse.leftButton.wasPressedThisFrame &&
+                       !uiController.IsPauseButtonAt(mouse.position.ReadValue());
         if (!pressed && !clicked) return;
 
         if (isTyping)

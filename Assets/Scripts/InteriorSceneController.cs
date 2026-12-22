@@ -11,6 +11,7 @@ public class InteriorSceneController : MonoBehaviour
     [SerializeField] private SpriteRenderer[] roomPropsToDarken;
 
     [SerializeField] private SpriteRenderer giftRenderer;
+    [SerializeField] private Transform giftShadow;
     [SerializeField] private Sprite giftHouse1;
     [SerializeField] private Sprite giftHouse2;
     [SerializeField] private Sprite giftHouse3;
@@ -45,7 +46,17 @@ public class InteriorSceneController : MonoBehaviour
         giftRenderer.sprite = houseIndex == 0 ? giftHouse1 : houseIndex == 1 ? giftHouse2 : giftHouse3;
 
         var gift = giftRenderer.transform;
-        gift.position += Vector3.up * (-2.91f - giftRenderer.bounds.min.y);
+        if (houseIndex == 1)
+        {
+            const float scale = 1.32f;
+            gift.localScale *= scale;
+            gift.GetComponent<BoxCollider2D>().size /= scale;
+        }
+
+        float floorY = houseIndex == 0 ? -2.91f : -3.09f;
+        float giftX = houseIndex == 2 ? gift.position.x : 3.64f;
+        gift.position = new Vector3(giftX, gift.position.y + floorY - giftRenderer.bounds.min.y, gift.position.z);
+        giftShadow.position = new Vector3(gift.position.x, floorY + 0.07f, gift.position.z);
         agnesObject.SetActive(false);
         shurikenObject.SetActive(false);
         giftInteractable.CanInteract = false;
@@ -104,7 +115,7 @@ public class InteriorSceneController : MonoBehaviour
         Vector3 start = agnes.position;
         for (float t = 0; t < 1f && agnesObject.activeSelf; t += Time.deltaTime / 1.5f)
         {
-            agnes.position = start + Vector3.right * Mathf.SmoothStep(0f, 0.7f, t);
+            agnes.position = start + Vector3.right * Mathf.SmoothStep(0f, 0.48f, t);
             yield return null;
         }
     }
@@ -208,7 +219,8 @@ public class InteriorSceneController : MonoBehaviour
 
         yield return new WaitForSeconds(0.35f);
 
-        player.FaceAgnes(conversationMark.position.x);
+        float walkY = player.transform.position.y;
+        player.FaceAgnes(conversationMark.position);
         agnesRenderer.sprite = agnesCuteSprite;
         agnesObject.SetActive(true);
 
@@ -224,6 +236,7 @@ public class InteriorSceneController : MonoBehaviour
         ui.TriggerFlicker(0.25f);
         agnesObject.SetActive(false);
         shurikenObject.SetActive(false);
+        player.FaceAgnes(new Vector2(conversationMark.position.x, walkY));
         exitInteractable.SetPrompt("[E] Бежать в вентиляцию!", "[E] Escape into vent!");
         exitInteractable.CanInteract = true;
         chaseTimer = 10f;
