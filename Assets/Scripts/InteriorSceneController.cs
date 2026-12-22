@@ -265,7 +265,12 @@ public class InteriorSceneController : MonoBehaviour
     private IEnumerator LeaveInteriorRoutine()
     {
         if (AudioController.Instance != null)
-            AudioController.Instance.PlayVentOpen();
+        {
+            if (houseIndex == 2)
+                AudioController.Instance.PlayVentEntry();
+            else
+                AudioController.Instance.PlayVentOpen();
+        }
 
         yield return ui.FadeToBlack(0.55f);
 

@@ -28,8 +28,8 @@ public class VentScareZone : MonoBehaviour
     {
         if (AudioController.Instance != null)
         {
-            AudioController.Instance.PlayScare();
-            yield return new WaitForSeconds(AudioController.ScareLeadTime);
+            AudioController.Instance.PlaySfx(AudioController.Instance.sfxVentOpen);
+            yield return new WaitForSeconds(0.3f);
         }
 
         uiController.TriggerFlicker(0.35f);

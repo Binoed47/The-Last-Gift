@@ -67,7 +67,7 @@ public class VentMazeManager : MonoBehaviour
             ac.PlayBgm(isChase ? ac.bgmChase : ac.bgmVent);
             ac.StopAmbient();
             if (!isChase)
-                ac.PlayVentOpen(0.85f);
+                ac.PlayVentEntry();
         }
 
         yield return ui.FadeFromBlack(0.6f);

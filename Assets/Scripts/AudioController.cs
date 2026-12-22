@@ -166,6 +166,11 @@ public class AudioController : MonoBehaviour
         transitionSource.PlayOneShot(sfxDoor, 0.9f);
     }
 
+    public void PlayVentEntry()
+    {
+        transitionSource.PlayOneShot(sfxHatchFall, 0.85f);
+    }
+
     public void PlayVentOpen(float volume = 0.9f)
     {
         transitionSource.PlayOneShot(sfxVentOpen, volume);
