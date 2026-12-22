@@ -32,13 +32,9 @@ public class TitleMenuController : MonoBehaviour
         backButton.onClick.AddListener(CloseSettings);
 
         var ac = AudioController.Instance;
-        SyncVolumeSliders();
+        VolumeControls.Bind(ac, masterSlider, bgmSlider, sfxSlider);
         ac.PlayBgm(ac.bgmTitle);
         ac.StopAmbient();
-
-        masterSlider.onValueChanged.AddListener(ac.SetMasterVolume);
-        bgmSlider.onValueChanged.AddListener(ac.SetBgmVolume);
-        sfxSlider.onValueChanged.AddListener(ac.SetSfxVolume);
 
         RefreshLocalizedUI();
         playButton.Select();
@@ -54,17 +50,9 @@ public class TitleMenuController : MonoBehaviour
         Loc.OnLanguageChanged -= RefreshLocalizedUI;
     }
 
-    private void SyncVolumeSliders()
-    {
-        var ac = AudioController.Instance;
-        masterSlider.SetValueWithoutNotify(ac.MasterVolume);
-        bgmSlider.SetValueWithoutNotify(ac.BgmVolume);
-        sfxSlider.SetValueWithoutNotify(ac.SfxVolume);
-    }
-
     private void OpenSettings()
     {
-        SyncVolumeSliders();
+        VolumeControls.Sync(AudioController.Instance, masterSlider, bgmSlider, sfxSlider);
         playButton.interactable = settingsButton.interactable = quitButton.interactable = false;
         settingsPanel.SetActive(true);
         masterSlider.Select();
@@ -80,9 +68,9 @@ public class TitleMenuController : MonoBehaviour
     private void RefreshLocalizedUI()
     {
         settingsTitle.text = "SETTINGS";
-        masterLabel.text = Loc.T("Общая громкость", "Master Volume");
-        bgmLabel.text = Loc.T("Музыка", "Music Volume");
-        sfxLabel.text = Loc.T("Эффекты", "SFX Volume");
+        masterLabel.text = Loc.T("Общая громкость", "Master");
+        bgmLabel.text = Loc.T("Музыка", "Music");
+        sfxLabel.text = Loc.T("Эффекты", "SFX");
         languageLabel.text = Loc.LanguageLabel();
         backLabel.text = "BACK";
     }

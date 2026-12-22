@@ -52,12 +52,8 @@ public class UIController : MonoBehaviour
 
         var ac = AudioController.Instance;
         if (ac != null)
-        {
-            masterVolumeSlider.onValueChanged.AddListener(ac.SetMasterVolume);
-            bgmVolumeSlider.onValueChanged.AddListener(ac.SetBgmVolume);
-            sfxVolumeSlider.onValueChanged.AddListener(ac.SetSfxVolume);
-            SyncVolumeSliders(ac);
-        }
+            VolumeControls.Bind(ac, masterVolumeSlider, bgmVolumeSlider, sfxVolumeSlider);
+
         RefreshLocalizedUI();
     }
 
@@ -78,13 +74,6 @@ public class UIController : MonoBehaviour
         {
             TogglePause();
         }
-    }
-
-    private void SyncVolumeSliders(AudioController ac)
-    {
-        masterVolumeSlider.SetValueWithoutNotify(ac.MasterVolume);
-        bgmVolumeSlider.SetValueWithoutNotify(ac.BgmVolume);
-        sfxVolumeSlider.SetValueWithoutNotify(ac.SfxVolume);
     }
 
     private void RefreshLocalizedUI()
@@ -114,7 +103,7 @@ public class UIController : MonoBehaviour
         bool paused = !pausePanel.activeSelf;
         if (paused && AudioController.Instance != null)
         {
-            SyncVolumeSliders(AudioController.Instance);
+            VolumeControls.Sync(AudioController.Instance, masterVolumeSlider, bgmVolumeSlider, sfxVolumeSlider);
         }
         pauseButton.gameObject.SetActive(!paused);
         pausePanel.SetActive(paused);
