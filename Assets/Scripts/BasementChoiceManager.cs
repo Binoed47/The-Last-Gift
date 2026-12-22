@@ -232,7 +232,7 @@ public class BasementChoiceManager : MonoBehaviour
 
             case EndingType.Joke:
                 if (AudioController.Instance != null)
-                    AudioController.Instance.PlayJumpscare(2, 1f);
+                    AudioController.Instance.PlaySfx(AudioController.Instance.sfxExplosion, 0.45f);
                 endingCgImage.sprite = explosionCg;
                 endingCgImage.color = Color.white;
                 endingCgBackdrop.SetActive(true);

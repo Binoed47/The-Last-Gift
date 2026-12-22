@@ -222,12 +222,16 @@ public class UIController : MonoBehaviour
 
     public IEnumerator PlayJumpscare(float duration = 0.85f)
     {
-        jumpscareOverlay.SetActive(true);
         RectTransform rt = jumpscareImage.rectTransform;
         Vector3 baseScale = Vector3.one * 1.15f;
 
         if (AudioController.Instance != null)
+        {
             AudioController.Instance.PlayScream();
+            yield return new WaitForSeconds(AudioController.ScareLeadTime);
+        }
+
+        jumpscareOverlay.SetActive(true);
 
         float elapsed = 0f;
         while (elapsed < duration)

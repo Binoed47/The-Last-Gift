@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]
 public class AudioController : MonoBehaviour
 {
     private const string PrefMaster = "vol_master";
@@ -21,6 +22,8 @@ public class AudioController : MonoBehaviour
     [SerializeField] public AudioClip bgmBasement;
     [SerializeField] public AudioClip bgmEnding;
 
+    [SerializeField] public AudioClip sfxGiftPickup;
+    [SerializeField] public AudioClip sfxExplosion;
     [SerializeField] public AudioClip sfxDoor;
     [SerializeField] public AudioClip sfxVentOpen;
     [SerializeField] public AudioClip sfxHatchFall;
@@ -108,6 +111,8 @@ public class AudioController : MonoBehaviour
         bgmSource.loop = true;
         bgmSource.Play();
     }
+
+    internal const float ScareLeadTime = 0.1f;
 
     public void PlayScare() => PlaySfx(Random.value < 0.5f ? sfxJumpscares[1] : metal, 0.62f);
 

@@ -27,7 +27,10 @@ public class VentScareZone : MonoBehaviour
     private IEnumerator ScareRoutine()
     {
         if (AudioController.Instance != null)
+        {
             AudioController.Instance.PlayScare();
+            yield return new WaitForSeconds(AudioController.ScareLeadTime);
+        }
 
         uiController.TriggerFlicker(0.35f);
 

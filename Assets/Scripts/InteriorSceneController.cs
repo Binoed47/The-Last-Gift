@@ -32,6 +32,7 @@ public class InteriorSceneController : MonoBehaviour
 
     private int houseIndex;
     private bool chaseCountdownActive;
+    private const float EscapeSeconds = 4f;
     private float chaseTimer;
     private int lastSecond = -1;
     private bool exiting;
@@ -170,6 +171,14 @@ public class InteriorSceneController : MonoBehaviour
         }
     }
 
+    private void StartEscape()
+    {
+        chaseTimer = EscapeSeconds;
+        lastSecond = -1;
+        chaseCountdownActive = true;
+        player.CanMove = true;
+    }
+
     private IEnumerator HeadStartTimeoutRoutine()
     {
         chaseCountdownActive = false;
@@ -179,10 +188,7 @@ public class InteriorSceneController : MonoBehaviour
         AudioController.Instance.StopEffects();
         player.FaceAgnes(conversationMark.position.x);
         yield return ui.FadeFromBlack(0.25f);
-        chaseTimer = 10f;
-        lastSecond = -1;
-        chaseCountdownActive = true;
-        player.CanMove = true;
+        StartEscape();
     }
 
     private void OnGiftInteract()
@@ -199,7 +205,7 @@ public class InteriorSceneController : MonoBehaviour
         if (GameManager.Instance != null)
             GameManager.Instance.GiftsStolen++;
         if (AudioController.Instance != null)
-            AudioController.Instance.PlaySfx(AudioController.Instance.sfxDoor, 0.7f);
+            AudioController.Instance.PlaySfx(AudioController.Instance.sfxGiftPickup, 0.7f);
         exitInteractable.CanInteract = true;
         ui.ShowObjective("Выйди через вентиляцию [E]", "Leave through the vent [E]");
     }
@@ -239,10 +245,7 @@ public class InteriorSceneController : MonoBehaviour
         player.FaceAgnes(new Vector2(conversationMark.position.x, walkY));
         exitInteractable.SetPrompt("[E] Бежать в вентиляцию!", "[E] Escape into vent!");
         exitInteractable.CanInteract = true;
-        chaseTimer = 10f;
-        lastSecond = -1;
-        chaseCountdownActive = true;
-        player.CanMove = true;
+        StartEscape();
     }
 
     private void OnExitInteract()

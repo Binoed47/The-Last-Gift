@@ -98,7 +98,7 @@ public class VentMazeManager : MonoBehaviour
 
         if (!isChase)
         {
-            if (playerCollider.IsTouching(exit))
+            if (exit.OverlapPoint(player.transform.position))
             {
                 StartCoroutine(ExitToInterior());
             }
@@ -111,7 +111,7 @@ public class VentMazeManager : MonoBehaviour
             radio = StartCoroutine(ShowCaptions(StoryData.GetChaseNoSignalLines()));
         }
 
-        if (playerCollider.IsTouching(trapdoorHatch))
+        if (trapdoorHatch.OverlapPoint(player.transform.position))
         {
             StartCoroutine(FallThroughHatch());
         }
