@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/00_Title.unity
+    guid: c7456cc2803bb82468cfc1c5b1eba2cf
+  - enabled: 1
+    path: Assets/Scenes/01_IntroCall.unity
+    guid: cd7b0f42625b3c64680aee944e7bac94
+  - enabled: 1
+    path: Assets/Scenes/02_Exterior.unity
+    guid: 4ff47b79e5fb0a841893d6e84e4e4e36
+  - enabled: 1
+    path: Assets/Scenes/03_VentMaze.unity
+    guid: aa971ce121ab0b34f9675759c8b7a460
+  - enabled: 1
+    path: Assets/Scenes/04_HouseInterior.unity
+    guid: b5f7c0a6532006f489d1459717133f04
+  - enabled: 1
+    path: Assets/Scenes/05_Basement.unity
+    guid: 81413294cc9564f4aa5b5bd750591059
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
